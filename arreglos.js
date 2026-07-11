@@ -83,7 +83,7 @@ function eliminarIzquierdo(indice) {
     // Volver a pintar el arreglo izquierdo
     pintarArregloIzquierdo();
     
-    console.log("🗑️ Eliminado de izquierda, índice: " + indice);
+    console.log(" Eliminado de izquierda, índice: " + indice);
 }
 // ============================================
 // 5. FUNCIÓN PINTAR ARREGLO DERECHO
@@ -120,61 +120,3 @@ function pintarArregloDerecho() {
         tbody.appendChild(fila);
     }
 }
-// ============================================
-// 6. FUNCIÓN ELIMINAR DERECHO
-// ============================================
-
-function eliminarDerecho(indice) {
-    // Eliminar el elemento del arreglo en la posición 'indice'
-    arregloDerecho.splice(indice, 1);
-    
-    // Volver a pintar el arreglo derecho
-    pintarArregloDerecho();
-    
-    console.log("🗑️ Eliminado de derecha, índice: " + indice);
-}
-// ============================================
-// 7. FUNCIÓN MOVER HACIA DERECHA
-// ============================================
-
-function moverHaciaDerecha(indice) {
-    // 1. Obtener el valor del arreglo izquierdo
-    let valor = arregloIzquierdo[indice];
-    
-    // 2. Eliminar del arreglo izquierdo
-    arregloIzquierdo.splice(indice, 1);
-    
-    // 3. Agregar al arreglo derecho
-    arregloDerecho.push(valor);
-    
-    // 4. Volver a pintar ambos arreglos
-    pintarArregloIzquierdo();
-    pintarArregloDerecho();
-    
-    console.log("➡️ Movido a derecha: " + valor);
-}// ============================================
-// 8. FUNCIÓN MOVER HACIA IZQUIERDA
-// ============================================
-
-function moverHaciaIzquierda(indice) {
-    // 1. Obtener el valor del arreglo derecho
-    let valor = arregloDerecho[indice];
-    
-    // 2. Eliminar del arreglo derecho
-    arregloDerecho.splice(indice, 1);
-    
-    // 3. Agregar al arreglo izquierdo
-    arregloIzquierdo.push(valor);
-    
-    // 4. Volver a pintar ambos arreglos
-    pintarArregloIzquierdo();
-    pintarArregloDerecho();
-    
-    console.log("⬅️ Movido a izquierda: " + valor);
-}
-// ============================================
-// INICIALIZAR AL CARGAR LA PÁGINA
-// ============================================
-
-    pintarArregloIzquierdo();
-    pintarArregloDerecho();
