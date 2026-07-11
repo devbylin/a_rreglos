@@ -1,0 +1,74 @@
+// ============================================
+// 1. CREAR LOS ARREGLOS
+// ============================================
+
+let arregloIzquierdo = [];  // Almacena edades del lado izquierdo
+let arregloDerecho = [];    // Almacena edades del lado derecho
+
+// ============================================
+// 2. FUNCIÓN AGREGAR EDAD
+// ============================================
+
+function agregarEdad() {
+    // 1. Obtener el valor de la caja de texto (id="edad")
+    let cajaTexto = document.getElementById("edad");
+    let valor = cajaTexto.value;
+
+    // 2. Convertir a número entero
+    let edad = parseInt(valor);
+
+    // Validación: debe ser un número entre 1 y 120
+    if (isNaN(edad) || edad < 1 || edad > 120) {
+        alert("Ingresa una edad válida (1-120)");
+        cajaTexto.value = "";
+        cajaTexto.focus();
+        return;
+    }
+
+    // 3. Agregar al arreglo izquierdo
+    arregloIzquierdo.push(edad);
+
+    // 4. Volver a pintar el arreglo izquierdo en pantalla
+    pintarArregloIzquierdo();
+
+    // Limpiar input
+    cajaTexto.value = "";
+    cajaTexto.focus();
+
+    console.log(" Edad agregada: " + edad);
+}
+// ============================================
+// 3. FUNCIÓN PINTAR ARREGLO IZQUIERDO
+// ============================================
+
+function pintarArregloIzquierdo() {
+    // Obtener el tbody de la tabla izquierda
+    let tbody = document.getElementById("tablaIzquierda");
+    
+    // Limpiar la tabla
+    tbody.innerHTML = "";
+
+    // Recorrer el arreglo izquierdo
+    for (let i = 0; i < arregloIzquierdo.length; i++) {
+        // Crear una fila
+        let fila = document.createElement("tr");
+        
+        // Agregar las celdas con los datos
+        fila.innerHTML = `
+            <td>${arregloIzquierdo[i]}</td>
+            <td>
+                <button class="btn-eliminar" onclick="eliminarIzquierdo(${i})">
+                    Eliminar
+                </button>
+            </td>
+            <td>
+                <button class="btn-mover" onclick="moverHaciaDerecha(${i})">
+                    ➜
+                </button>
+            </td>
+        `;
+        
+        // Agregar la fila a la tabla
+        tbody.appendChild(fila);
+    }
+}
